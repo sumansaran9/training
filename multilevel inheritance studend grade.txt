@@ -1,0 +1,65 @@
+import java.util.Scanner;
+class Student {
+    int registerNumber;
+    String studentName;
+Student(int r, String n) {
+        registerNumber = r;
+        studentName = n;  }
+void displayStudent() {
+        System.out.println(registerNumber + " " + studentName);
+    }
+}
+class AcademicRecord extends Student {
+int mark1, mark2, mark3;
+AcademicRecord(int r, String n, int m1, int m2, int m3) {
+        super(r, n);
+        mark1 = m1;
+        mark2 = m2;
+        mark3 = m3;
+    }
+int calculateTotal() {
+        return mark1 + mark2 + mark3;
+    }
+    double calculateAverage() {
+        return calculateTotal() / 3.0;
+    }
+}
+class Certification extends AcademicRecord {
+ Certification(int r, String n, int m1, int m2, int m3) {
+        super(r, n, m1, m2, m3);
+    }
+String determineCertificate() {
+        double avg = calculateAverage();
+ if (mark1 < 40 || mark2 < 40 || mark3 < 40)
+            return "Not Eligible";
+if (avg >= 85) return "Gold";
+if (avg >= 70) return "Silver";
+if (avg >= 50) return "Bronze";
+ return "Not Eligible";
+    }
+void displayResult() {
+displayStudent();
+ System.out.println(calculateTotal());
+System.out.printf("%.2f%n", calculateAverage());
+System.out.println(determineCertificate());
+    }
+}
+public class Main {
+ public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+ int r = sc.nextInt();
+ sc.nextLine();
+  String n = sc.nextLine();
+int m1 = sc.nextInt();
+int m2 = sc.nextInt();
+int m3 = sc.nextInt();
+ Certification c = new Certification(r, n, m1, m2, m3);
+        c.displayResult();
+  sc.close();
+    }
+}
+o/p
+201
+saraa
+80 85 75
+silver

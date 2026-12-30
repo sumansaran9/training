@@ -1,0 +1,46 @@
+import java.util.Scanner;
+class ElectricityBill {
+    int consumerId;
+    String consumerName;
+    int unitsConsumed;
+    void setDetails(int id, String name, int units) {
+        consumerId = id;
+        consumerName = name;
+        unitsConsumed = units;
+    }
+    double calculateBill() {
+        double bill = 0;
+ if (unitsConsumed <= 100) {
+ bill = unitsConsumed * 2;
+ } 
+else if (unitsConsumed <= 200) {
+ bill = (100 * 2) + (unitsConsumed - 100) * 3;
+      } 
+else {
+ bill = (100 * 2) + (100 * 3)  + (unitsConsumed - 200) * 5;
+ }
+bill = bill + 50;
+return bill;
+    }
+void displayBill() {
+    System.out.println(consumerId + " " + consumerName);
+    System.out.printf("%.2f%n", calculateBill());
+    }
+public static void main(String[] args) {
+ Scanner sc = new Scanner(System.in);
+ElectricityBill obj = new ElectricityBill();
+ int id = sc.nextInt();
+sc.nextLine();
+String name = sc.nextLine();
+int units = sc.nextInt();
+obj.setDetails(id, name, units);
+obj.displayBill();
+ sc.close();
+    }
+}
+o/p
+110
+sara
+80
+110 sara
+210
